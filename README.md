@@ -1,109 +1,108 @@
-# Cdkx
+# CDK-X
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+![Experimental](https://img.shields.io/badge/status-experimental-orange)
+![CI](https://img.shields.io/github/actions/workflow/status/cdk-x/cdkx/ci.yml?branch=main)
+![npm version](https://img.shields.io/npm/v/@cdkx-io/core)
+![License](https://img.shields.io/badge/license-Apache--2.0-blue)
+![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow.svg)
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+**Infrastructure as Code for multi-cloud deployments**, built on the AWS CDK Construct model.
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/nx-api/js?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+CDK-X lets you define cloud infrastructure using TypeScript/JavaScript and deploy it across multiple cloud providers using familiar CDK patterns. Start with Hetzner, expand to AWS, GCP, or Azure — all with the same composable construct model.
 
-## Generate a library
+---
 
-```sh
-npx nx g @nx/js:lib packages/pkg1 --publishable --importPath=@my-org/pkg1
+## Quick Start
+
+### Installation
+
+```bash
+npm install -g @cdkx-io/cli
+npm install @cdkx-io/core @cdkx-io/hetzner
 ```
 
-## Run tasks
+### Your First Stack
 
-To build the library use:
+```typescript
+import { App, Stack } from '@cdkx-io/core';
+import { Network, Server } from '@cdkx-io/hetzner';
 
-```sh
-npx nx build pkg1
+const app = new App();
+const stack = new Stack(app, 'my-stack');
+
+const network = new Network(stack, 'vpc', {
+  ipRange: '10.0.0.0/16',
+});
+
+const server = new Server(stack, 'web-server', {
+  serverType: 'cx11',
+  image: 'ubuntu-22.04',
+  network,
+});
+
+app.synth();
 ```
 
-To run any task with Nx use:
-
-```sh
-npx nx <target> <project-name>
+Deploy:
+```bash
+cdkx deploy
 ```
 
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
+---
 
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## Features
 
-## Versioning and releasing
+- **CDK-Native:** Use familiar AWS CDK patterns (constructs, stacks, apps)
+- **Multi-Cloud:** Start with Hetzner, expand to other providers
+- **Type-Safe:** Full TypeScript support with IntelliSense
+- **Composable:** Build higher-level abstractions from low-level resources
+- **Git-Friendly:** Infrastructure definitions in version control
 
-To version and release the library use
+---
 
-```
-npx nx release
-```
+## Documentation
 
-Pass `--dry-run` to see what would happen without actually releasing the library.
+📖 **Full documentation:** [docs.cdkx.com](https://docs.cdkx.com)
 
-[Learn more about Nx release &raquo;](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- [Getting Started Guide](https://docs.cdkx.com/getting-started)
+- [Concepts & Architecture](https://docs.cdkx.com/concepts)
+- [Hetzner Provider Docs](https://docs.cdkx.com/providers/hetzner)
+- [API Reference](https://docs.cdkx.com/api)
+- [Contributing Guide](https://docs.cdkx.com/contributing)
 
-## Keep TypeScript project references up to date
+---
 
-Nx automatically updates TypeScript [project references](https://www.typescriptlang.org/docs/handbook/project-references.html) in `tsconfig.json` files to ensure they remain accurate based on your project dependencies (`import` or `require` statements). This sync is automatically done when running tasks such as `build` or `typecheck`, which require updated references to function correctly.
+## Status
 
-To manually trigger the process to sync the project graph dependencies information to the TypeScript project references, run the following command:
+⚠️ **Experimental:** CDK-X is in active development. APIs may change. Not recommended for production use yet.
 
-```sh
-npx nx sync
-```
+We're building in public and welcome early feedback! See our [roadmap](https://github.com/cdk-x/cdkx/issues/39) for planned features.
 
-You can enforce that the TypeScript project references are always in the correct state when running in CI by adding a step to your CI job configuration that runs the following command:
+---
 
-```sh
-npx nx sync:check
-```
+## Project Structure
 
-[Learn more about nx sync](https://nx.dev/reference/nx-commands#sync)
+This is an Nx monorepo containing:
 
-## Set up CI!
+- **`packages/core`** - Core CDK-X framework
+- **`packages/cli`** - Command-line interface
+- **`packages/hetzner`** - Hetzner Cloud provider
 
-### Step 1
+---
 
-To connect to Nx Cloud, run the following command:
+## Contributing
 
-```sh
-npx nx connect
-```
+We welcome contributions! See [CONTRIBUTING.md](https://docs.cdkx.com/contributing) for guidelines.
 
-Connecting to Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
+**Quick links:**
+- [Report a bug](https://github.com/cdk-x/cdkx/issues/new?labels=bug)
+- [Request a feature](https://github.com/cdk-x/cdkx/issues/new?labels=enhancement)
+- [Join discussions](https://github.com/cdk-x/cdkx/discussions)
 
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+---
 
-### Step 2
+## License
 
-Use the following command to configure a CI workflow for your workspace:
+Apache 2.0 - see [LICENSE](LICENSE) for details.
 
-```sh
-npx nx g ci-workflow
-```
-
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Install Nx Console
-
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
-
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Useful links
-
-Learn more:
-
-- [Learn more about this workspace setup](https://nx.dev/nx-api/js?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-And join the Nx community:
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+Copyright 2026 CDK-X Contributors
